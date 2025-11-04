@@ -34,13 +34,13 @@
 
 ## Overview
 
-**gp-portfolio** is a modern React-based portfolio template crafted for developers seeking a fast, scalable, and stylish showcase platform. Built with TypeScript and optimized using Vite, it offers a seamless development experience combined with a maintainable architecture.
+**portfolio** is a modern React-based portfolio template crafted for developers seeking a fast, scalable, and stylish showcase platform. Built with TypeScript and optimized using Vite, it offers a seamless development experience combined with a maintainable architecture.
 
 The project integrates **Tailwind CSS** for utility-first styling, enabling rapid UI customization, and includes a theme context for effortless light/dark mode toggling. Additionally, it features an **AI-powered background removal service**, allowing users to enhance images directly within the portfolio.
 
 Whether you're customizing your personal site or exploring advanced frontend techniques, gp-portfolio provides a robust foundation for creating engaging, high-performance developer portfolios.
 
-**Why gp-portfolio?**
+**Why portfolio?**
 
 This project aims to deliver a sleek, efficient, and customizable portfolio platform for developers. The core features include:
 
