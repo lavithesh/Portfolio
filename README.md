@@ -1,4 +1,4 @@
-# GP-PORTFOLIO
+# PORTFOLIO
 
 *Showcase Your Brilliance, Effortlessly Stand Out*
 
