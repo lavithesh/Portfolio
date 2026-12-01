@@ -1,4 +1,4 @@
-# PORTFOLIO
+﻿# PORTFOLIO
 
 *Showcase Your Brilliance, Effortlessly Stand Out*
 
@@ -52,3 +52,9 @@ This project aims to deliver a sleek, efficient, and customizable portfolio plat
 
 ---
 
+
+## Contact email and Portfolio AI
+
+- **Email:** The form submits via FormSubmit AJAX to `lavithesh7@gmail.com`. Send a test from the deployed site, confirm the FormSubmit activation email in Gmail, then submit again and verify receipt. Check spam if the activation message is missing.
+- **AI:** The Vite frontend calls `/api/chat`, a Vercel Node.js Function. Add `GEMINI_API_KEY` as a server environment variable in the Vercel project, then redeploy. Use Gemini 3.5 Flash-Lite in a Google AI Studio project with the free tier and billing disabled to avoid charges. For local end-to-end testing, use Vercel Dev with the server environment configured. Plain Vite serves the frontend alone.
+- The assistant sends portfolio questions and up to three prior exchanges to Gemini. Provider quotas apply. The function's additional request limits are per running instance.

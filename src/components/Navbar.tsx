@@ -1,38 +1,92 @@
-import { FaDownload } from "react-icons/fa";
+﻿import { useEffect, useRef, useState } from 'react';
+import { BookOpen, Briefcase, Code2, FolderOpen, Home, Mail, Menu, X } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
-export default function Navbar() {
+const sections = [
+  { id: 'top', label: 'Overview', icon: Home },
+  { id: 'training', label: 'Training', icon: BookOpen },
+  { id: 'projects', label: 'Projects', icon: FolderOpen },
+  { id: 'experience', label: 'Experience', icon: Briefcase },
+  { id: 'skills', label: 'Skills', icon: Code2 },
+  { id: 'contact', label: 'Contact', icon: Mail },
+];
+
+interface NavbarProps {
+  github: string;
+  linkedin: string;
+}
+
+export default function Navbar({ github, linkedin }: NavbarProps) {
+  const [active, setActive] = useState('top');
+  const [expanded, setExpanded] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const targets = sections.map(({ id }) => document.getElementById(id)).reverse();
+    let frame: number | undefined;
+
+    function updateActiveSection() {
+      frame = undefined;
+      const navigationLine = Math.min(window.innerHeight * 0.3, 160);
+      const current = targets.find(target => target && target.getBoundingClientRect().top <= navigationLine);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atBottom ? 'contact' : current?.id ?? 'top');
+    }
+
+    function scheduleUpdate() {
+      if (frame === undefined) frame = window.requestAnimationFrame(updateActiveSection);
+    }
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function navigate() {
+    setExpanded(false);
+  }
+
   return (
-    <nav className="max-w-6xl mx-auto p-6 flex items-center justify-between">
-      <div className="flex items-center gap-3">
-     
+    <header className="site-navigation" onKeyDown={event => {
+      if (event.key === 'Escape' && expanded) {
+        setExpanded(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <a className="brand" href="#top" onClick={navigate}>
+        <span className="brand-mark" aria-hidden="true">LB</span>
+        Lavithesh B K
+      </a>
+      <button
+        className="menu-toggle"
+        type="button"
+        ref={toggle}
+        aria-expanded={expanded}
+        aria-controls="portfolio-navigation"
+        onClick={() => setExpanded(value => !value)}
+      >
+        {expanded ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        {expanded ? 'Close' : 'Menu'}
+      </button>
+      <div className="navigation-panel" id="portfolio-navigation" data-expanded={expanded}>
+        <nav className="section-nav" aria-label="Portfolio sections">
+          {sections.map(({ id, label, icon: Icon }) => (
+            <a href={`#${id}`} key={id} aria-current={active === id ? 'location' : undefined} onClick={navigate}>
+              <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="navigation-social">
+          <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub aria-hidden="true" /></a>
+          <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin aria-hidden="true" /></a>
+        </div>
       </div>
-      <div className="flex items-center gap-4">
-        <a
-          href="#projects"
-          className="hover:text-purple-600 transition-colors duration-200 hover:underline hover:decoration-purple-600 underline-offset-4"
-        >
-          Projects
-        </a>
-        <a
-          href="#skills"
-          className="hover:text-purple-600 transition-colors duration-200 hover:underline hover:decoration-purple-600 underline-offset-4"
-        >
-          Skills
-        </a>
-        <a
-          href="#contact"
-          className="hover:text-purple-600 transition-colors duration-200 hover:underline hover:decoration-purple-600 underline-offset-4"
-        >
-          Contact
-        </a>
-        <a
-          href="/assets/LavitheshBK.pdf"
-          download
-          className="ml-4 inline-flex items-center gap-2 bg-purple-400 text-white px-4 py-2 rounded-md font-semibold shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-purple-600"
-        >
-          <FaDownload /> Resume
-        </a>
-      </div>
-    </nav>
+    </header>
   );
 }

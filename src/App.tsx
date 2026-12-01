@@ -1,182 +1,139 @@
-import { useState, ChangeEvent, FormEvent } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Skills from "./components/skills";
-import ToolsAndTech from "./components/ToolsAndTech";
-import Contact from "./components/Contact";
+﻿import { useState } from 'react';
+import { Award, Briefcase, Code2, Database, GraduationCap, Layers3, Mail, Ticket } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import Contact from './components/Contact';
+import Navbar from './components/Navbar';
+import PortfolioChat from './components/PortfolioChat';
+import Projects from './components/Projects';
 
-interface Technology {
-  name: string;
-  icon: string;
-}
+const linkedin = 'https://in.linkedin.com/in/lavitheshbk';
+const github = 'https://github.com/lavithesh';
+const email = 'lavithesh7@gmail.com';
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  technologies: Technology[];
-  github: string;
-  demo: string;
-}
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "Lung Cancer Prediction System",
-    description:
-      "Built an Ensemble-Based Lung Cancer Predictor using deep learning for accurate cancer classification.",
-    image: "/assets/lung.jpg",
-  technologies: [
-  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-  { name: "Flask", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
-  { name: "TensorFlow", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
-  { name: "Keras", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg" },
-  { name: "CNN", icon: "https://cdn-icons-png.flaticon.com/512/4144/4144749.png" },
-],
-    github: "https://github.com/lavithesh/LungCancerPrediction",
-    demo: ""
-  },
-  {
-    id: 2,
-    title: "SHOPPING CART",
-    description:
-      "Developed a Shopping Cart app with Express.js and Handlebars for real-time cart management.",
-    image: "/assets/shoppingcart.png",
-  technologies: [
-  { name: "Express.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
-  { name: "Handlebars", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/handlebars/handlebars-original.svg" }
-],
-    github: "https://github.com/lavithesh/Shopping_Cart",
-    demo: "https://shopping-cart-frvu.onrender.com"
-  },
-  {
-    id: 3,
-    title: "CAREER NAVIGATOR",
-    description:
-      "Developed a Career Navigator app using MERN and TypeScript for IT career guidance.",
-    image: "/assets/cn.jpg",
- technologies: [
-  { name: "React.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-  { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" },
-  { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  { name: "Express.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
-  { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" }
-],
-    github:"https://github.com/lavithesh/Career-Navigator",
-    demo: "https://career-navigator-iota.vercel.app/"
-  },
-  {
-    id: 4,
-    title: "TODO MANAGEMENT SYSTEM",
-    description:
-      "Created a To-Do List app using React.js and Tailwind CSS for daily task organization.",
-    image: "/assets/Todoo.jpg",
-    technologies: [
-    { name: "React.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-    { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" }
-  ],
-    github: "https://github.com/lavithesh/ReactTodo",
-    demo: "https://react-todo-beige-xi.vercel.app/"
-  },
-  {
-    id: 5,
-    title: "WEATHER APP SYSTEM",
-    description:
-      "Built a Weather App using APIs and JavaScript for live weather updates.",
-    image: "/assets/weather.png",
-    technologies: [
-    { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-    { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-    { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-    { name: "API Integration", icon: "https://cdn-icons-png.flaticon.com/512/149/149446.png" }
-  ],
-    github: "https://github.com/lavithesh/Weather-app",
-    demo: "https://weather-app-lfei.vercel.app/"
-  },
-  {
-    id: 6,
-    title: "FLIP GAME APPLICATION",
-    description:
-      "A Flip Game is an interactive puzzle app that enhances logic and strategy through engaging tile-flipping challenges.",
-    image: "/assets/flip.png",
-      technologies: [
-    { name: "React.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-    { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" },
-    { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" }
-  ],
-    github: "https://github.com/lavithesh/FlipGame",
-    demo: "https://flip-game-liart.vercel.app/"
-  }
+const skills = [
+  { title: 'Backend', icon: Database, items: ['Java', 'Spring Boot', 'REST APIs', 'SQL', 'Express.js', 'MongoDB'] },
+  { title: 'Frontend', icon: Layers3, items: ['React', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS'] },
+  { title: 'Tools & data', icon: Code2, items: ['Git & GitHub', 'Android Studio', 'Python', 'Pandas', 'Power BI'] },
 ];
 
-
 export default function App() {
-  const [form, setForm] = useState({
-    "entry.593212027": "",
-    "entry.533863544": "",
-    "entry.381445346": "",
-  });
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formElement = event.target as HTMLFormElement;
-    const formData = new FormData(formElement);
-    const encodedData = Array.from(formData.entries())
-      .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
-      .join('&');
-    try {
-      await fetch(
-        `https://docs.google.com/forms/d/e/1FAIpQLScpItR_Pm-y2PS3C33-hXXNDynTp1Zkmld9lGQ_TIH13Ssd4Q/formResponse?${encodedData}`,
-        { method: 'POST', mode: 'no-cors' }
-      );
-      alert("Your message has been sent! Thank you for reaching out.");
-      setForm({
-        "entry.593212027": "",
-        "entry.533863544": "",
-        "entry.381445346": "",
-      });
-    } catch (error) {
-      alert("Sorry, there was a problem sending your message. Please try again later.");
-    }
-  };
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
   return (
-    <div
-      className="min-h-screen text-gray-900"
-      style={{
-        backgroundImage: `radial-gradient(circle at 51% 29%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 3%,transparent 3%, transparent 100%),radial-gradient(circle at 95% 73%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.03) 3%,transparent 3%, transparent 100%),radial-gradient(circle at 66% 49%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 3%,transparent 3%, transparent 100%),radial-gradient(circle at 89% 3%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 3%,transparent 3%, transparent 100%),radial-gradient(circle at 84% 66%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 3%,transparent 3%, transparent 100%),radial-gradient(circle at 85% 96%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 26% 14%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 59% 13%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.03) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 21% 44%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 9% 11%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 70% 60%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 27% 19%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 33% 2%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 7%,transparent 7%, transparent 100%),radial-gradient(circle at 91% 36%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 5%,transparent 5%, transparent 100%),radial-gradient(circle at 100% 8%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.01) 5%,transparent 5%, transparent 100%),radial-gradient(circle at 87% 65%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 5%,transparent 5%, transparent 100%),radial-gradient(circle at 36% 37%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.03) 5%,transparent 5%, transparent 100%),radial-gradient(circle at 89% 79%, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.02) 5%,transparent 5%, transparent 100%),linear-gradient(90deg, hsla(245,0%,100%,1),hsla(230,0%,100%,1))`
-      }}
-    >
-      <Navbar />
-      <Hero />
-      <main className="max-w-6xl mx-auto px-6">
-        <About />
-        <Skills />
-        <ToolsAndTech />
-        <Projects projects={projects} />
-        <Contact form={form} handleChange={handleChange} handleSubmit={handleSubmit} />
-        <footer id="resume" className="py-12 text-center text-gray-400">
-          <div className="max-w-2xl mx-auto">
-            <p className="mb-4">
-              © {new Date().getFullYear()} Lavithesh B K. All rights reserved.
-            </p>
-          </div>
-        </footer>
-      </main>
-    </div>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <div className="portfolio-layout">
+        <Navbar github={github} linkedin={linkedin} />
+        <div className="portfolio-content">
+          <main id="main" tabIndex={-1}>
+            <section id="top" tabIndex={-1} className="hero-zone" aria-labelledby="hero-title">
+              <div className="shell hero">
+                <div className="hero-copy">
+                  <p className="eyebrow"><span aria-hidden="true" /> Java Full Stack Developer</p>
+                  <h1 id="hero-title">Lavithesh <em>B K</em></h1>
+                  <p className="hero-description">I build web applications and REST APIs with Java and Spring Boot. My experience spans backend development, Android frontend work, and debugging features as part of a software team.</p>
+                  <div className="hero-actions">
+                    <a className="button button-primary" href="#projects">Explore projects</a>
+                    <a className="button button-outline" href={linkedin} target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+                  </div>
+                </div>
+                <div className="portrait">
+                  <img src="/assets/one.png" alt="Lavithesh B K" fetchPriority="high" />
+                  <div className="portrait-label"><Code2 size={20} aria-hidden="true" /><span>Java / Spring Boot</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="training" className="shell section training-section" aria-labelledby="training-title" tabIndex={-1}>
+              <div className="training-feature">
+                <div className="training-story">
+                  <p className="eyebrow">JSpiders Training &amp; Development Center</p>
+                  <h2 id="training-title">Java Full Stack Development</h2>
+                  <p className="training-period">Rajajinagar, Karnataka · Jun 2025 – Jun 2026</p>
+                  <p>I built <strong>BookMyTicket</strong> during the course, applying my full-stack training to a ticket reservation app. It lets users find available tickets, make payments, and manage their reservations.</p>
+                  <button className="training-link" type="button" aria-haspopup="dialog" onClick={() => setSelectedProject('BookMyTicket')}><Ticket size={19} aria-hidden="true" /> View BookMyTicket</button>
+                </div>
+                <aside className="course-credential" aria-labelledby="certificate-title">
+                  <div className="credential-mark"><Award size={32} strokeWidth={1.5} aria-hidden="true" /></div>
+                  <p className="eyebrow">Issued by JSpiders</p>
+                  <h3 id="certificate-title">Java Full Stack Development Certificate</h3>
+                </aside>
+              </div>
+            </section>
+
+            <section id="projects" tabIndex={-1} className="work-section">
+              <div className="shell section">
+                <div className="section-heading">
+                  <h2>Selected projects</h2>
+                  <a className="text-link" href={github} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> GitHub profile</a>
+                </div>
+                <Projects selectedTitle={selectedProject} onSelect={setSelectedProject} />
+              </div>
+            </section>
+
+            <section id="experience" tabIndex={-1} className="shell section">
+              <div className="section-heading"><h2>Experience &amp; education</h2></div>
+              <div className="background-grid">
+                <div className="experience-list">
+                  <article className="experience">
+                    <span className="section-icon"><Briefcase size={20} aria-hidden="true" /></span>
+                    <div>
+                      <p className="eyebrow">Software Engineer Intern</p>
+                      <h3>Kanilebettu Technologies</h3>
+                      <p>Contributed to Mercotrace by developing Android frontend modules, working on the Spring Boot backend, debugging application issues, and implementing a new feature with the team.</p>
+                      <ul className="tags" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>Android Studio</li><li>REST APIs</li></ul>
+                    </div>
+                  </article>
+                  <article className="experience">
+                    <span className="section-icon"><Briefcase size={20} aria-hidden="true" /></span>
+                    <div>
+                      <p className="eyebrow">Data Analyst Intern</p>
+                      <h3>Codelab Systems</h3>
+                      <p className="muted">Sep – Dec 2024</p>
+                      <p>Worked on data analysis projects using Python, Pandas, Power BI, and Excel.</p>
+                    </div>
+                  </article>
+                </div>
+                <article className="education-card">
+                  <span className="section-icon"><GraduationCap size={22} aria-hidden="true" /></span>
+                  <p className="eyebrow">Undergraduate degree</p>
+                  <h3>B.E. in Information Science &amp; Engineering</h3>
+                  <p>Srinivas Institute of Technology, Mangalore</p>
+                  <p className="muted">2021 – 2025</p>
+                </article>
+              </div>
+            </section>
+
+            <section id="skills" tabIndex={-1} className="shell section skills-section">
+              <div className="section-heading"><h2>Technical skills</h2></div>
+              <div className="skills-grid">
+                {skills.map(({ title, icon: Icon, items }) => (
+                  <article className="skill-card" key={title}>
+                    <Icon size={23} aria-hidden="true" /><h3>{title}</h3>
+                    <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="contact" tabIndex={-1} className="shell section contact-section">
+              <div className="contact-panel">
+                <div>
+                  <h2>Get in touch</h2>
+                  <p>Have a role or project in mind? Send me a message or connect with me on LinkedIn.</p>
+                  <div className="contact-links">
+                    <a href={`mailto:${email}`}><Mail size={19} aria-hidden="true" /> {email}</a>
+                    <a href={linkedin} target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+                  </div>
+                </div>
+                <Contact email={email} />
+              </div>
+            </section>
+          </main>
+          <footer className="shell footer"><span>© {new Date().getFullYear()} Lavithesh B K</span><a href="#top">Back to top</a></footer>
+        </div>
+      </div>
+      <PortfolioChat />
+    </>
   );
 }
